@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start Here — Genesis</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07090f;
+      --surface: #0f131d;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f4f7fb;
+      --muted: #9ca6b8;
+      --accent: #8ea1ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at top, rgba(142, 161, 255, 0.12), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      line-height: 1.65;
+    }
+
+    main {
+      width: min(calc(100% - 32px), 900px);
+      margin: 0 auto;
+      padding: 72px 0 96px;
+    }
+
+    h1,
+    h2 {
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 8vw, 6rem);
+    }
+
+    h2 {
+      margin: 56px 0 18px;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+    }
+
+    p,
+    li {
+      color: var(--muted);
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      max-width: 700px;
+      margin-top: 24px;
+      font-size: 1.08rem;
+    }
+
+    .card {
+      margin-top: 28px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    code,
+    pre {
+      font-family:
+        "SFMono-Regular",
+        Consolas,
+        "Liberation Mono",
+        monospace;
+    }
+
+    code {
+      color: #c7d0ff;
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 18px 0 0;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #090c12;
+      color: #e8ecf3;
+    }
+
+    a {
+      color: #b9c4ff;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <p class="eyebrow">The NillaNinja Asset Library</p>
+
+    <h1>Hero Experience — Volume 01: Genesis</h1>
+
+    <p class="lead">
+      Genesis is a premium animated hero section built with plain HTML,
+      CSS, and JavaScript. No frameworks, packages, build tools, or external
+      animation libraries are required.
+    </p>
+
+    <h2>1. Preview the demo</h2>
+
+    <div class="card">
+      <p>
+        Open Terminal inside the project folder and run:
+      </p>
+
+      <pre><code>cd demo
+python3 -m http.server 8000</code></pre>
+
+      <p>
+        Then visit <code>http://localhost:8000</code> in your browser.
+      </p>
+    </div>
+
+    <h2>2. Use the source files</h2>
+
+    <p>
+      The production files are inside the <code>src</code> folder:
+    </p>
+
+    <ul>
+      <li><code>index.html</code> — hero structure and demo content</li>
+      <li><code>styles.css</code> — layout, colors, responsive rules, and motion</li>
+      <li><code>script.js</code> — SVG network, cursor glow, parallax, and scroll behavior</li>
+    </ul>
+
+    <h2>3. Customize the colors</h2>
+
+    <p>
+      Open <code>src/styles.css</code> and edit the variables at the top:
+    </p>
+
+    <pre><code>:root {
+  --genesis-bg: #05070c;
+  --genesis-text: #f7f8fb;
+  --genesis-muted: #9da5b4;
+  --genesis-primary: #8ea1ff;
+  --genesis-secondary: #64e8ff;
+  --genesis-max-width: 1240px;
+  --genesis-speed: 1;
+}</code></pre>
+
+    <h2>4. Customize the content</h2>
+
+    <p>
+      Edit the headline, supporting text, links, feature cards, and footer
+      directly inside <code>src/index.html</code>.
+    </p>
+
+    <h2>5. Adjust the animation</h2>
+
+    <p>
+      Open <code>src/script.js</code> to adjust:
+    </p>
+
+    <ul>
+      <li>Parallax strength</li>
+      <li>Animation speed</li>
+      <li>Node positions</li>
+      <li>Network connections</li>
+      <li>Cursor-follow easing</li>
+    </ul>
+
+    <h2>6. Production use</h2>
+
+    <p>
+      Copy the files from <code>src</code> into your project, then update the
+      asset paths and links as needed. Keep the class names together unless
+      you also update the matching CSS and JavaScript selectors.
+    </p>
+
+    <h2>License</h2>
+
+    <p>
+      Review <code>LICENSE.txt</code> before using or distributing this asset.
+    </p>
+
+    <h2>Creator</h2>
+
+    <p>
+      Created by Mark Evans — The NillaNinja<br>
+      Builder · Creator · Dreamer<br>
+      <a href="https://nillaninja.com">nillaninja.com</a>
+    </p>
+  </main>
+</body>
+</html>

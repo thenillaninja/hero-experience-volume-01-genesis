@@ -1,0 +1,29 @@
+THE NILLANINJA ASSET LIBRARY LICENSE
+
+Hero Experience – Volume 01: Genesis
+
+Copyright © 2026 Mark Evans — The NillaNinja
+All rights reserved.
+
+You may:
+
+- Use this asset in personal and commercial website projects.
+- Modify the HTML, CSS, and JavaScript for your own projects.
+- Use the asset in work created for clients.
+- Publish websites that include this asset as part of a larger finished project.
+
+You may not:
+
+- Resell, redistribute, share, sublicense, or give away the original source files.
+- Upload the asset to marketplaces, repositories, template libraries, or download sites.
+- Claim the original asset, design system, animation concept, or source code as your own product.
+- Repackage the asset as a competing template, component, theme, or digital product.
+- Include the source files in any product where customers can extract or reuse them.
+
+This license applies to one purchaser or account.
+
+The asset is provided as-is, without warranty of any kind. The creator is not liable for any damages, losses, or issues resulting from use of the asset.
+
+For licensing questions, visit:
+
+https://nillaninja.com
