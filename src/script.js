@@ -80,6 +80,23 @@ function buildGenesisNetwork() {
 
     line.style.setProperty("--link-delay", `${index * 0.13}s`);
     genesis.linksGroup.appendChild(line);
+
+    if (index % 3 === 0) {
+      const signal = createSvgElement("circle", {
+        class: "genesis-signal",
+        r: 2.6
+      });
+
+      const motion = createSvgElement("animateMotion", {
+        dur: `${5.5 + index * 0.12}s`,
+        begin: `${1.6 + index * 0.18}s`,
+        repeatCount: "indefinite",
+        path: `M ${start.x} ${start.y} L ${end.x} ${end.y}`
+      });
+
+      signal.appendChild(motion);
+      genesis.linksGroup.appendChild(signal);
+    }
   });
 
   genesis.nodes.forEach((node, index) => {
