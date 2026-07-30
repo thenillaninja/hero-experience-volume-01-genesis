@@ -784,3 +784,59 @@ a {
     display: none;
   }
 }
+
+/* Cinematic Genesis introduction timing */
+.genesis-nav {
+  animation-delay: 1.4s;
+}
+
+.genesis-eyebrow {
+  animation-delay: 2.2s;
+}
+
+.genesis-title {
+  animation-delay: 2.4s;
+}
+
+.genesis-description {
+  animation-delay: 2.65s;
+}
+
+.genesis-actions {
+  animation-delay: 2.85s;
+}
+
+.genesis-scroll {
+  animation-delay: 3.2s;
+}
+
+/* Slower cinematic reveal */
+.genesis-nav {
+  animation-duration: 1.15s;
+  animation-delay: 1.8s;
+}
+
+.genesis-eyebrow {
+  animation-duration: 1.2s;
+  animation-delay: 2.8s;
+}
+
+.genesis-title {
+  animation-duration: 1.45s;
+  animation-delay: 3.15s;
+}
+
+.genesis-description {
+  animation-duration: 1.2s;
+  animation-delay: 3.65s;
+}
+
+.genesis-actions {
+  animation-duration: 1.15s;
+  animation-delay: 4.05s;
+}
+
+.genesis-scroll {
+  animation-duration: 1s;
+  animation-delay: 4.55s;
+}
