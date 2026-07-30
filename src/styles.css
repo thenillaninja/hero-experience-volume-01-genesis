@@ -702,3 +702,33 @@ a {
     opacity: 1;
   }
 }
+
+.genesis-link:nth-child(4n + 1) {
+  stroke: rgba(154, 171, 255, 0.34);
+  stroke-width: 1.35;
+}
+
+.genesis-link:nth-child(4n + 2) {
+  stroke: rgba(100, 232, 255, 0.18);
+  stroke-width: 0.9;
+}
+
+.genesis-link:nth-child(4n + 3) {
+  opacity: 0.72;
+}
+
+.genesis-node:nth-child(4n + 1) {
+  opacity: 0.94;
+}
+
+.genesis-node:nth-child(4n + 2) {
+  opacity: 0.78;
+}
+
+.genesis-node:nth-child(4n + 3) {
+  opacity: 0.66;
+}
+
+.genesis-node:nth-child(4n) {
+  opacity: 0.84;
+}
