@@ -1,6 +1,8 @@
 const genesis = {
   root: document.documentElement,
   network: document.querySelector("#genesisNetwork"),
+  linksGroup: document.querySelector(".genesis-links"),
+  nodesGroup: document.querySelector(".genesis-nodes"),
   pointer: {
     x: 0.5,
     y: 0.5
@@ -8,8 +10,105 @@ const genesis = {
   settings: {
     parallaxStrength: 18,
     animationSpeed: 1
-  }
+  },
+  nodes: [
+    { x: 280, y: 210, size: 5, delay: 0.1 },
+    { x: 455, y: 315, size: 4, delay: 0.45 },
+    { x: 650, y: 190, size: 6, delay: 0.8 },
+    { x: 810, y: 390, size: 5, delay: 1.15 },
+    { x: 1035, y: 255, size: 4, delay: 1.5 },
+    { x: 1245, y: 365, size: 6, delay: 1.85 },
+    { x: 1325, y: 590, size: 4, delay: 2.2 },
+    { x: 1080, y: 675, size: 5, delay: 2.55 },
+    { x: 845, y: 590, size: 4, delay: 2.9 },
+    { x: 620, y: 700, size: 6, delay: 3.25 },
+    { x: 395, y: 570, size: 4, delay: 3.6 },
+    { x: 190, y: 690, size: 5, delay: 3.95 }
+  ],
+  connections: [
+    [0, 1],
+    [0, 2],
+    [1, 2],
+    [1, 3],
+    [1, 10],
+    [2, 3],
+    [2, 4],
+    [3, 4],
+    [3, 8],
+    [3, 9],
+    [4, 5],
+    [4, 8],
+    [5, 6],
+    [5, 7],
+    [6, 7],
+    [7, 8],
+    [7, 9],
+    [8, 9],
+    [9, 10],
+    [10, 11]
+  ]
 };
+
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+
+function createSvgElement(tagName, attributes = {}) {
+  const element = document.createElementNS(SVG_NAMESPACE, tagName);
+
+  Object.entries(attributes).forEach(([name, value]) => {
+    element.setAttribute(name, value);
+  });
+
+  return element;
+}
+
+function buildGenesisNetwork() {
+  if (!genesis.linksGroup || !genesis.nodesGroup) {
+    return;
+  }
+
+  genesis.connections.forEach(([startIndex, endIndex], index) => {
+    const start = genesis.nodes[startIndex];
+    const end = genesis.nodes[endIndex];
+
+    const line = createSvgElement("line", {
+      class: "genesis-link",
+      x1: start.x,
+      y1: start.y,
+      x2: end.x,
+      y2: end.y
+    });
+
+    line.style.setProperty("--link-delay", `${index * 0.13}s`);
+    genesis.linksGroup.appendChild(line);
+  });
+
+  genesis.nodes.forEach((node, index) => {
+    const group = createSvgElement("g", {
+      class: "genesis-node"
+    });
+
+    group.style.setProperty("--node-delay", `${node.delay}s`);
+
+    const pulse = createSvgElement("circle", {
+      class: "genesis-node-pulse",
+      cx: node.x,
+      cy: node.y,
+      r: node.size * 4
+    });
+
+    const core = createSvgElement("circle", {
+      class: index === 0
+        ? "genesis-node-core genesis-node-origin"
+        : "genesis-node-core",
+      cx: node.x,
+      cy: node.y,
+      r: node.size
+    });
+
+    group.append(pulse, core);
+    genesis.nodesGroup.appendChild(group);
+  });
+}
 
 function updatePointerPosition(event) {
   genesis.pointer.x = event.clientX / window.innerWidth;
@@ -42,6 +141,8 @@ function initializeGenesis() {
     "--genesis-speed",
     genesis.settings.animationSpeed
   );
+
+  buildGenesisNetwork();
 
   window.addEventListener("pointermove", updatePointerPosition);
   document.body.addEventListener("pointerleave", resetPointerPosition);
