@@ -5,7 +5,11 @@ const genesis = {
   nodesGroup: document.querySelector(".genesis-nodes"),
   pointer: {
     x: 0.5,
-    y: 0.5
+    y: 0.5,
+    targetX: window.innerWidth / 2,
+    targetY: window.innerHeight / 2,
+    currentX: window.innerWidth / 2,
+    currentY: window.innerHeight / 2
   },
   settings: {
     parallaxStrength: 18,
@@ -146,6 +150,31 @@ function updatePointerPosition(event) {
     "--genesis-pointer-y",
     `${offsetY.toFixed(2)}px`
   );
+
+  genesis.pointer.targetX = event.clientX;
+  genesis.pointer.targetY = event.clientY;
+}
+
+function animateCursorGlow() {
+  const easing = 0.085;
+
+  genesis.pointer.currentX +=
+    (genesis.pointer.targetX - genesis.pointer.currentX) * easing;
+
+  genesis.pointer.currentY +=
+    (genesis.pointer.targetY - genesis.pointer.currentY) * easing;
+
+  genesis.root.style.setProperty(
+    "--genesis-cursor-x",
+    `${genesis.pointer.currentX.toFixed(2)}px`
+  );
+
+  genesis.root.style.setProperty(
+    "--genesis-cursor-y",
+    `${genesis.pointer.currentY.toFixed(2)}px`
+  );
+
+  requestAnimationFrame(animateCursorGlow);
 }
 
 function resetPointerPosition() {
@@ -160,6 +189,7 @@ function initializeGenesis() {
   );
 
   buildGenesisNetwork();
+  animateCursorGlow();
 
   window.addEventListener("pointermove", updatePointerPosition);
   document.body.addEventListener("pointerleave", resetPointerPosition);

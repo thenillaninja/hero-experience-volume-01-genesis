@@ -733,3 +733,54 @@ a {
   opacity: 0.84;
 }
 
+
+.genesis-background::before {
+  background-image:
+    radial-gradient(
+      circle 360px at
+      var(--genesis-cursor-x, 50%)
+      var(--genesis-cursor-y, 50%),
+      rgba(142, 161, 255, 0.12),
+      rgba(100, 232, 255, 0.045) 38%,
+      transparent 72%
+    ),
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+}
+
+.genesis-cursor-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(
+      circle,
+      rgba(142, 161, 255, 0.2) 0%,
+      rgba(100, 232, 255, 0.09) 34%,
+      transparent 72%
+    );
+  filter: blur(12px);
+  transform:
+    translate3d(
+      calc(var(--genesis-cursor-x, 50vw) - 210px),
+      calc(var(--genesis-cursor-y, 50vh) - 210px),
+      0
+    );
+  transition: opacity 220ms ease;
+  will-change: transform;
+}
+
+.genesis-ready .genesis-cursor-glow {
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  .genesis-cursor-glow {
+    display: none;
+  }
+}
