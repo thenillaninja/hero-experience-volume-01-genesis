@@ -1,3 +1,29 @@
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+function resetGenesisPagePosition() {
+  if (window.location.hash) {
+    history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${window.location.search}`
+    );
+  }
+
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "instant"
+  });
+}
+
+resetGenesisPagePosition();
+
+window.addEventListener("pageshow", () => {
+  resetGenesisPagePosition();
+});
+
 const genesis = {
   root: document.documentElement,
   network: document.querySelector("#genesisNetwork"),
@@ -14,6 +40,10 @@ const genesis = {
   settings: {
     parallaxStrength: 18,
     animationSpeed: 1
+  },
+  scroll: {
+    current: 0,
+    target: 0
   },
   nodes: [
     { x: 280, y: 210, size: 5, delay: 0.1 },
@@ -182,6 +212,33 @@ function resetPointerPosition() {
   genesis.root.style.setProperty("--genesis-pointer-y", "0px");
 }
 
+function updateScrollTarget() {
+  const hero = document.querySelector(".genesis-hero");
+
+  if (!hero) {
+    return;
+  }
+
+  const heroHeight = Math.max(hero.offsetHeight, 1);
+  genesis.scroll.target = Math.min(window.scrollY / heroHeight, 1);
+}
+
+function animateScrollParallax() {
+  const easing = 0.08;
+
+  genesis.scroll.current +=
+    (genesis.scroll.target - genesis.scroll.current) * easing;
+
+  const progress = genesis.scroll.current;
+
+  genesis.root.style.setProperty(
+    "--genesis-scroll-progress",
+    progress.toFixed(4)
+  );
+
+  requestAnimationFrame(animateScrollParallax);
+}
+
 function initializeGenesis() {
   genesis.root.style.setProperty(
     "--genesis-speed",
@@ -190,8 +247,12 @@ function initializeGenesis() {
 
   buildGenesisNetwork();
   animateCursorGlow();
+  updateScrollTarget();
+  animateScrollParallax();
 
   window.addEventListener("pointermove", updatePointerPosition);
+  window.addEventListener("scroll", updateScrollTarget, { passive: true });
+  window.addEventListener("resize", updateScrollTarget);
   document.body.addEventListener("pointerleave", resetPointerPosition);
 
   document.documentElement.classList.add("genesis-ready");
